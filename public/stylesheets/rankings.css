@@ -1,0 +1,184 @@
+
+
+/* Rankings Page Container */
+.rankings {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.dark-mode .rankings {
+    background-color: #222;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.rankings h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+.dark-mode .rankings h2 {
+    color: #eee;
+    border-bottom-color: #444;
+}
+
+.ranked-list-section, .unranked-list-section {
+    margin-top: 30px;
+}
+
+.ranked-list-section h3, .unranked-list-section h3 {
+    color: #007bff;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 5px;
+}
+.dark-mode .ranked-list-section h3, .dark-mode .unranked-list-section h3 {
+    color: #8ac0ff;
+    border-bottom-color: #555;
+}
+
+.no-results {
+    color: #777;
+    text-align: center;
+    margin-top: 15px;
+    font-style: italic;
+}
+.dark-mode .no-results {
+    color: #bbb;
+}
+
+.ranked-list, .unranked-list {
+    list-style: none;
+    padding: 0;
+}
+
+.ranked-list li, .unranked-list li {
+    display: flex;
+    align-items: center;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    padding: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: background-color 0.2s ease;
+}
+.dark-mode .ranked-list li, .dark-mode .unranked-list li {
+    background-color: #333;
+    border-color: #555;
+}
+
+.ranked-list li:hover, .unranked-list li:hover {
+    background-color: #f0f0f0;
+}
+.dark-mode .ranked-list li:hover, .dark-mode .unranked-list li:hover {
+    background-color: #444;
+}
+
+
+.rank-number {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #007bff;
+    margin-right: 15px;
+    min-width: 30px; /* Ensure enough space for numbers */
+    text-align: center;
+}
+.dark-mode .rank-number {
+    color: #8ac0ff;
+}
+
+.rank-item-poster {
+    width: 60px; /* Standard poster width for list */
+    height: 90px; /* Standard poster aspect ratio */
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 15px;
+    border: 1px solid #ccc;
+}
+.dark-mode .rank-item-poster {
+    border-color: #666;
+}
+
+.rank-item-title {
+    flex-grow: 1; /* Allows title to take available space */
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+    cursor: pointer;
+}
+.dark-mode .rank-item-title {
+    color: #eee;
+}
+.rank-item-title:hover {
+    text-decoration: underline;
+    color: #007bff;
+}
+.dark-mode .rank-item-title:hover {
+    color: #8ac0ff;
+}
+
+.rank-item-actions {
+    display: flex;
+    gap: 5px; /* Space between buttons */
+    margin-left: 15px;
+}
+
+.rank-action-button {
+    padding: 8px 12px;
+    background-color: #6c757d; /* Gray for general actions */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease;
+}
+
+.rank-action-button:hover:not(:disabled) {
+    background-color: #5a6268;
+}
+
+.rank-action-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.rank-action-button.remove-button {
+    background-color: #dc3545; /* Red for remove */
+}
+.rank-action-button.remove-button:hover:not(:disabled) {
+    background-color: #c82333;
+}
+.rank-action-button.add-button {
+    background-color: #28a745; /* Green for add */
+}
+.rank-action-button.add-button:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+.save-rankings-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #007bff; /* Blue for save */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+.save-rankings-button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+.save-rankings-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}

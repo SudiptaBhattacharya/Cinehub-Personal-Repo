@@ -1,0 +1,116 @@
+
+
+/* Trending Section Container */
+.trending-section {
+    margin-top: 30px; /* Space from search results */
+    padding-top: 20px;
+    border-top: 1px solid #eee; /* Separator line */
+}
+
+.dark-mode .trending-section {
+    border-top-color: #555;
+}
+
+.trending-section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.5em;
+}
+.dark-mode .trending-section h3 {
+    color: #eee;
+}
+
+/* Re-use .results grid styles from search results for consistency */
+.trending-section .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Responsive grid */
+    gap: 20px;
+    padding: 0 10px; /* Some padding around the grid */
+}
+
+/* Specific styling for media type label in trending items */
+.trending-media-type {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: -5px; /* Pull it closer to title */
+    font-style: italic;
+}
+.dark-mode .trending-media-type {
+    color: #bbb;
+}
+
+/* Re-use .result-item styling from search results for the cards */
+/* Make sure these base styles are defined globally or before this section */
+.result-item {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+    padding-bottom: 10px; /* Space for text below image */
+}
+.dark-mode .result-item {
+    background-color: #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.result-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.result-item img {
+    max-width: 100%;
+    height: auto; /* Maintain aspect ratio */
+    display: block; /* Remove extra space below image */
+    margin-bottom: 5px;
+}
+
+.result-item p {
+    font-size: 0.9em;
+    color: #333;
+    margin: 0 5px 2px 5px; /* Adjust spacing */
+    line-height: 1.2;
+    overflow: hidden; /* Ensure text doesn't overflow */
+    text-overflow: ellipsis; /* Add ellipsis for long titles */
+    white-space: nowrap; /* Keep title on one line */
+}
+.dark-mode .result-item p {
+    color: #eee;
+}
+
+.result-item p:first-of-type { /* Style for the title paragraph */
+    font-weight: bold;
+    font-size: 1em;
+}
+
+/* Loading and Error Message Styles */
+.loading-message, .error-message {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.1em;
+    color: #555;
+}
+.dark-mode .loading-message {
+    color: #bbb;
+}
+.error-message {
+    color: #e74c3c;
+}
+
+/* Responsive adjustments for the trending grid */
+@media (max-width: 768px) {
+    .trending-section .results {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* Smaller cards on medium screens */
+        gap: 15px;
+    }
+}
+@media (max-width: 480px) {
+    .trending-section .results {
+        grid-template-columns: repeat(2, 1fr); /* 2 items per row on small screens */
+        gap: 10px;
+    }
+}

@@ -1,0 +1,45 @@
+/* === Library === */
+.library {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .library-items {
+    margin-top: 1rem;
+  }
+
+  .library-item {
+    box-sizing: border-box;
+    border: 10px double black;
+    border-radius: 32px;
+    background-color: lightgrey;
+    padding: 16px;
+    margin: 15px auto;
+    width: 640px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .library-item:hover {
+    background-color: #d3d3d3;
+  }
+
+  .library-item-title {
+    font-size: xx-large;
+  }
+
+  .library-item-poster {
+    height: 256px;
+    border-radius: 16px;
+    object-fit: cover;
+    margin-left: auto;
+  }
+
+  .library-item-tags,
+  .library-item-genres,
+  .library-item-notes {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }

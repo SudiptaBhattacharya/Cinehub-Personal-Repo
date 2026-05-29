@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineHub 🎬</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <link rel="stylesheet" href="/stylesheets/homepage.css" />
+  <link rel="stylesheet" href="/stylesheets/authform.css" />
+  <link rel="stylesheet" href="/stylesheets/info-save.css" />
+  <link rel="stylesheet" href="/stylesheets/library.css" />
+  <link rel="stylesheet" href="/stylesheets/adminpanel.css" />
+  <link rel="stylesheet" href="/stylesheets/cast_info.css" />
+  <link rel="stylesheet" href="/stylesheets/rankings.css" />
+  <link rel="stylesheet" href="/stylesheets/trending_items.css" />
+  <link rel="stylesheet" href="/stylesheets/discussion.css" />
+  <link rel="stylesheet" href="/stylesheets/discussion_topic.css" />
+  <link rel="stylesheet" href="/stylesheets/watchlist.css" />
+  <link rel="stylesheet" href="/stylesheets/public-list.css" />
+  <link rel="stylesheet" href="/stylesheets/notes-tags.css" />
+  <link rel="stylesheet" href="/stylesheets/ratings.css" />
+
+
+  <script defer src="https://unpkg.com/vue@2.6.14/dist/vue.min.js"></script>
+  <script defer src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+
+
+  <script defer src="/javascripts/home-component.js"></script>
+  <script defer src="/javascripts/auth-component.js"></script>
+  <script defer src="/javascripts/info-detail-component.js"></script>
+  <script defer src="/javascripts/library-component.js"></script>
+  <script defer src="/javascripts/profile-view-component.js"></script>
+  <script defer src="/javascripts/profile-update-component.js"></script>
+  <script defer src="/javascripts/reviews-component.js"></script>
+  <script defer src="/javascripts/admin-panel-component.js"></script>
+  <script defer src="/javascripts/rankings-component.js"></script>
+<script defer src="/javascripts/discussions-component.js"></script>
+<script defer src="/javascripts/ratings-component.js"></script>
+<script defer src="/javascripts/person-detail-component.js"></script>
+<script defer src="/javascripts/discussion-topic-component.js"></script>
+<script defer src="/javascripts/watchlist-component.js"></script>
+<script defer src="/javascripts/public-user-list-component.js"></script>
+<script defer src="/javascripts/notes-tags-component.js"></script>
+
+
+<script defer src="/javascripts/main.js"></script>
+</head>
+
+
+<body>
+  <div id="app">
+    <header>
+      <h1><a @click.prevent="view = 'home'" href="/">CineHub</a></h1>
+      <nav>
+        <button v-if="!user" @click="view = 'login'">Login</button>
+        <button v-if="!user" @click="view = 'signup'">Sign Up</button>
+        <div v-if="user" class="profile-container">
+          <div class="profile-icon" @click="toggleProfileDropdown" tabindex="0" @keydown.enter="toggleProfileDropdown">
+
+            <!--add admin panel-->
+            <button v-if="user.role === 'admin'" @click="view = 'admin-panel'">Admin Panel</button>
+
+
+            <img v-if="currentProfile.avatar_base64" :src="currentProfile.avatar_base64" alt="User avatar" />
+            <span v-else>{{ user.username ? user.username.charAt(0).toUpperCase() : 'U' }}</span>
+          </div>
+          <div class="profile-dropdown" :class="{ show: showProfileDropdown }">
+            <button @click="view = 'profile-view'">View Profile</button>
+            <button @click="view = 'profile-update'">Update Profile</button>
+            <button @click="view = 'library'">My Library</button>
+            <button v-if="user.role === 'admin'" @click="view = 'admin-panel'">Admin Panel</button>
+            <button @click="view = 'rankings'">Rankings</button>
+            <button @click="view = 'discussions'">Discussions</button>
+            <button @click="view = 'ratings'">Ratings</button>
+            <button @click="handleViewWatchlist">Watchlist</button>
+            <button @click="logout">Logout</button>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" v-model="darkMode" aria-label="Toggle dark mode">
+          <span class="slider"></span>
+        </label>
+      </nav>
+    </header>
+    <main>
+      <home-component v-if="view === 'home'"
+                      @view-details="handleViewDetails"
+                      @openai-recommendation="handleRecommendation">
+      </home-component>
+
+      <auth-component v-else-if="view === 'login' || view === 'signup'"
+                      :initial-view="view"
+                      @auth-success="handleAuthSuccess"
+                      @toggle-auth-view="view = $event">
+      </auth-component>
+
+      <info-detail-component v-else-if="view === 'info'"
+                            :movie-id="movieId"
+                            :movie-type="movieType"
+                            :user="user"
+                            @view-reviews="handleViewReviews"
+
+                            @view-person-details="handleViewPersonDetails"
+                            @view-notes-tags="handleViewNotesTags">
+                            <!--new person details view-->
+      </info-detail-component>
+
+
+      <notes-tags-component v-else-if="view === 'notes-tags'"
+      :movie-db-id="movieDbId"
+      :tmdb-id="movieId"
+      :movie-type="movieType"
+      :user="user"
+      @back-to-info="handleViewDetails">
+    </notes-tags-component>
+
+
+      <library-component v-else-if="view === 'library'"
+                        :user="user"
+                        @view-details="handleViewDetails">
+      </library-component>
+
+
+      <profile-view-component v-else-if="view === 'profile-view'"
+                              :user="user"
+                              :profile-data="currentProfile"
+                              @update-profile-click="view = 'profile-update'">
+      </profile-view-component>
+
+
+      <profile-update-component v-else-if="view === 'profile-update'"
+                                :user="user"
+                                :profile-data="currentProfile"
+                                @profile-updated="handleProfileUpdated">
+      </profile-update-component>
+
+      <admin-panel-component v-else-if="view === 'admin-panel'"
+                            :user="user"
+                            @go-home="view = 'home'">
+      </admin-panel-component>
+
+      <reviews-component v-else-if="view === 'reviews'"
+                        :movie-id="movieId"
+                        :movie-type="movieType"
+                        :user="user"
+                        @back-to-info="view = 'info'">
+      </reviews-component>
+
+
+      <person-detail-component v-else-if="view === 'person-detail'"
+                              :person-id="personId"
+                              @view-movie-details="handleViewMovieDetailsFromPerson"
+                              @back-to-info="handleGoHome">
+      </person-detail-component>
+
+      <rankings-component
+          v-else-if="view === 'rankings'"
+          :user="user" @view-details="handleViewDetails"
+          @go-home="handleGoHome"
+          @back-to-login="handleBackToLogin" >
+      </rankings-component>
+
+      <ratings-component
+          v-else-if="view === 'ratings'"
+          :user="user"
+          @go-home="handleGoHome"
+          @back-to-login="handleBackToLogin" >
+      </ratings-component>
+
+      <discussions-component
+          v-else-if="view === 'discussions'"
+          :user="user"
+          @go-home="handleGoHome"
+          @back-to-login="handleBackToLogin"
+          @view-topic-details="handleViewTopicDetails" >
+      </discussions-component>
+
+      <discussion-topic-component v-else-if="view === 'discussion-topic'"
+                                  :topic-id="topicId"
+                                  :user="user"
+                                  @back-to-discussions="handleBackToDiscussions"
+                                  @back-to-login="handleBackToLogin">
+      </discussion-topic-component>
+
+      <watchlist-component v-else-if="view === 'watchlist'"
+                          :user="user"
+                          @view-details="handleViewDetails"
+                          @go-home="handleGoHome"
+                          @back-to-login="handleBackToLogin">
+      </watchlist-component>
+
+      <public-user-list-component v-else-if="view === 'public-list'"
+                :target-user-id="targetUserId"
+                :list-type="listType"
+                :user="user" @back-to-home="handleGoHome">
+      </public-user-list-component>
+
+
+
+      <div v-else class="error-page">
+          <h2>Page Not Found</h2>
+          <p>The page you are looking for does not exist.</p>
+          <button @click="view = 'home'">Go to Home</button>
+      </div>
+    </main>
+<<<<<<< HEAD
+   
+=======
+>>>>>>> db8c7febef1b222aec0b4e569260b8e058362e32
+
+    <footer>
+      <p>&copy; CineHub 2025</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,225 @@
+/* public/stylesheets/style.css (add/update these styles) */
+
+/* General Library Save Section Wrapper */
+.general-library-save-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  text-align: center; /* Center buttons and labels */
+}
+.dark-mode .general-library-save-section {
+  border-top-color: #555;
+}
+.general-library-save-section h4 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.2em;
+}
+.dark-mode .general-library-save-section h4 {
+  color: #eee;
+}
+
+.general-library-save-section label {
+  display: block; /* Each label on its own line */
+  text-align: left;
+  margin: 10px 0 5px 0;
+  font-weight: bold;
+  color: #555;
+}
+.dark-mode .general-library-save-section label {
+  color: #bbb;
+}
+
+.general-library-save-section textarea,
+.general-library-save-section input[type="text"] {
+  width: calc(100% - 22px); /* Adjust for padding and border */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  box-sizing: border-box; /* Include padding in width */
+  font-size: 0.95em;
+  background-color: white;
+  color: #333;
+}
+.dark-mode .general-library-save-section textarea,
+.dark-mode .general-library-save-section input[type="text"] {
+  background-color: #444;
+  border-color: #666;
+  color: #eee;
+}
+
+.general-library-save-section textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Ensure save-button and delete-button styles are defined globally, or here if specific */
+/* The buttons below inherit from existing .save-button and .delete-button */
+.save-button {
+  background-color: #007bff; /* Blue for save/update */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px; /* Space between buttons */
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+}
+.save-button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+.save-button.disabled { /* Specific style for disabled state */
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.delete-button { /* Reusing existing delete button style */
+  background-color: #dc3545; /* Red for delete */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+}
+.delete-button:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+/* Notes & Tags Page Specific Styles */
+.notes-tags-page {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.dark-mode .notes-tags-page {
+  background-color: #222;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.notes-tags-page h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+.dark-mode .notes-tags-page h2 {
+  color: #eee;
+  border-bottom-color: #444;
+}
+
+.notes-tags-form {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+}
+.dark-mode .notes-tags-form {
+  background-color: #333;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+}
+
+.tags-display-area {
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px dashed #eee;
+  border-radius: 5px;
+  min-height: 40px; /* Give it some minimum height */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+}
+.dark-mode .tags-display-area {
+  border-color: #555;
+}
+
+.tag-badge {
+  background-color: #007bff; /* Primary color for tags */
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px; /* Rounded corners for badges */
+  font-size: 0.85em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dark-mode .tag-badge {
+  background-color: #8ac0ff;
+  color: #222;
+}
+
+.tag-remove-button {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+.dark-mode .tag-remove-button {
+  color: #222;
+}
+.tag-remove-button:hover {
+  color: #ffe; /* Lighter on hover */
+}
+.dark-mode .tag-remove-button:hover {
+  color: #000;
+}
+
+
+/* Form action buttons (Save, Suggest Tags) */
+.save-changes-button, .suggest-tags-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.1em;
+  transition: background-color 0.3s ease;
+  margin-right: 10px; /* Space between buttons */
+  margin-top: 10px;
+}
+
+.save-changes-button {
+  background-color: #28a745; /* Green */
+  color: white;
+}
+.save-changes-button:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.suggest-tags-button {
+  background-color: #6c757d; /* Gray */
+  color: white;
+}
+.suggest-tags-button:hover:not(:disabled) {
+  background-color: #5a6268;
+}
+
+.save-changes-button:disabled, .suggest-tags-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.navigate-notes-tags-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.navigate-notes-tags-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}

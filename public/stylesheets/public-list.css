@@ -1,0 +1,167 @@
+
+/* Public User List Page Container */
+.public-list-page {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.dark-mode .public-list-page {
+    background-color: #222;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.public-list-page h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+.dark-mode .public-list-page h2 {
+    color: #eee;
+    border-bottom-color: #444;
+}
+
+/* Grid for items on public list */
+.public-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 0 10px;
+}
+
+.public-list-grid li {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dark-mode .public-list-grid li {
+    background-color: #333;
+    border-color: #555;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.public-list-grid li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.list-poster, .list-poster-placeholder {
+    width: 100%; /* Make poster fill card width */
+    height: 270px; /* Fixed height for consistent look */
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #eee; /* Separator below poster */
+}
+.dark-mode .list-poster {
+    border-bottom-color: #555;
+}
+.list-poster-placeholder {
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    color: #999;
+    border-radius: 8px 8px 0 0; /* Rounded top corners */
+}
+.dark-mode .list-poster-placeholder {
+    background-color: #555;
+    color: #bbb;
+}
+
+.list-item-details {
+    padding: 10px;
+    flex-grow: 1; /* Allows details to fill available space */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.list-item-details h4 {
+    margin-top: 5px;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    color: #333;
+    line-height: 1.3;
+    max-height: 2.6em; /* Limit title to two lines */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* For multiline ellipsis */
+    -webkit-box-orient: vertical;
+}
+.dark-mode .list-item-details h4 {
+    color: #eee;
+}
+
+.list-item-details p {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 5px;
+}
+.dark-mode .list-item-details p {
+    color: #bbb;
+}
+
+/* Share button (optional, for the watchlist/rankings page itself) */
+.share-button {
+    margin-top: 20px;
+    padding: 8px 15px;
+    background-color: #6f42c1; /* Purple */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+.share-button:hover {
+    background-color: #563d7c;
+}
+
+/* Back button (reused from other pages) */
+.back-button {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background-color: #6c757d; /* Gray */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #5a6268;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .public-list-page {
+        padding: 15px;
+    }
+    .public-list-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+}
+@media (max-width: 480px) {
+    .public-list-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
